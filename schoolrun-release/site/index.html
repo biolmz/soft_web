@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>牢大肘击校园跑 · 下载与使用说明</title>
+<meta name="description" content="牢大肘击校园跑 SchoolRun：地图点选绘制路线、速度与步频双模式模拟、NFC NDEF 工具。提供 Android 安装包与 Windows 桌面版（路线工作台）下载。">
+<style>
+  :root{
+    --bg:#fbfaf8;
+    --card:#ffffff;
+    --ink:#14171b;
+    --ink2:#39414c;
+    --muted:#767d87;
+    --line:#e7e4df;
+    --line2:#f0eee9;
+    --accent:#e8482a;
+    --accent-dark:#c93a1f;
+    --accent-soft:#fdefe9;
+    --green:#1f9d55;
+    --radius:14px;
+    --maxw:1080px;
+    --shadow:0 1px 2px rgba(20,23,27,.04), 0 8px 24px -12px rgba(20,23,27,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  code,kbd{font-family:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;font-size:.88em}
+  code{background:#f3f1ed;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;color:#333}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(251,250,248,.86);
+       backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line2)}
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:62px;
+          display:flex;align-items:center;gap:14px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.2px}
+  .brand img{width:26px;height:26px;border-radius:7px}
+  .nav-links{display:flex;gap:22px;margin-left:26px;font-size:14px;color:var(--ink2)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{margin-left:auto;display:flex;gap:8px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+       height:40px;padding:0 18px;border-radius:10px;font-size:14px;font-weight:600;
+       border:1px solid transparent;cursor:pointer;transition:.16s ease;white-space:nowrap}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#cfcabf;transform:translateY(-1px)}
+  .btn-sm{height:34px;padding:0 14px;font-size:13px;border-radius:9px}
+  .btn svg{width:16px;height:16px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:64px 0 76px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;right:-180px;top:-160px;width:620px;height:620px;
+    background:radial-gradient(circle, rgba(232,72,42,.10), rgba(232,72,42,0) 62%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+    color:var(--accent);background:var(--accent-soft);border:1px solid #f7d9ce;
+    padding:5px 11px;border-radius:999px;letter-spacing:.2px}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+  h1{font-size:46px;line-height:1.18;margin:20px 0 0;letter-spacing:-1.2px;font-weight:800}
+  h1 small{display:block;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:10px}
+  .lead{color:var(--ink2);font-size:16px;margin:18px 0 0;max-width:34em}
+  .hero-actions{display:flex;gap:12px;margin:28px 0 0;flex-wrap:wrap}
+  .hero-actions .btn{height:46px;padding:0 22px;font-size:15px;border-radius:11px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);
+        border-radius:999px;padding:4px 11px}
+
+  /* phone mock */
+  .phone{width:290px;margin:0 auto;background:#0e1116;border-radius:36px;padding:11px;
+    box-shadow:0 30px 60px -28px rgba(20,23,27,.45), 0 2px 8px rgba(20,23,27,.12);position:relative}
+  .phone::after{content:"";position:absolute;left:50%;transform:translateX(-50%);top:17px;
+    width:74px;height:5px;border-radius:4px;background:#2a3038}
+  .screen{background:#eef1ee;border-radius:27px;overflow:hidden;height:470px;position:relative}
+  .screen svg{width:100%;height:100%;display:block}
+  .search-pill{position:absolute;left:10px;right:10px;top:16px;height:30px;border-radius:9px;
+    background:rgba(255,255,255,.96);box-shadow:0 2px 8px -3px rgba(20,23,27,.25);
+    display:flex;align-items:center;gap:6px;padding:0 9px;font-size:10.5px;color:#98a0a8}
+  .search-pill svg{width:11px;height:11px;color:#b3bac1}
+  .sheet{position:absolute;left:9px;right:9px;bottom:9px;background:#fff;border-radius:16px;
+    padding:12px 13px;box-shadow:0 -6px 20px -12px rgba(20,23,27,.35)}
+  .sheet-row{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+  .sheet-title{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px;display:flex;
+    justify-content:space-between;align-items:center}
+  .sheet-badge{font-size:10px;font-weight:600;color:var(--accent);background:var(--accent-soft);
+    border-radius:5px;padding:2px 6px}
+  .seg{display:flex;gap:6px;margin:8px 0 10px}
+  .seg span{flex:1;text-align:center;font-size:11px;padding:5px 0;border-radius:7px;
+    background:#f2f4f6;color:var(--ink2)}
+  .seg span.on{background:var(--accent);color:#fff;font-weight:600}
+  .go{background:var(--accent);color:#fff;text-align:center;border-radius:9px;font-size:12.5px;
+    font-weight:700;padding:9px 0}
+
+  /* ---------- sections ---------- */
+  section{padding:0 0 8px}
+  .sec-head{margin:0 0 30px}
+  .sec-head h2{font-size:27px;margin:0;letter-spacing:-.6px;font-weight:750}
+  .sec-head p{color:var(--muted);margin:8px 0 0;font-size:14.5px}
+  .band{padding:56px 0}
+  .band.alt{background:#fff;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 20px;transition:.18s ease}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#dcd8d0}
+  .card h3{margin:12px 0 6px;font-size:15.5px;letter-spacing:-.2px}
+  .card p{margin:0;color:var(--muted);font-size:13.8px;line-height:1.7}
+  .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent)}
+  .ico svg{width:20px;height:20px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;padding-top:8px}
+  .step .num{font-size:44px;font-weight:800;color:#ece8e1;line-height:1;letter-spacing:-2px}
+  .step h3{margin:6px 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:13.8px}
+  .step .line{height:2px;background:var(--accent);width:26px;border-radius:2px;margin:14px 0 0}
+
+  /* guide */
+  .gcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .gcard h3{margin:0 0 4px;font-size:16.5px;letter-spacing:-.3px}
+  .gcard .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .gcard ol,.gcard ul{margin:0;padding-left:20px;color:var(--ink2);font-size:14px}
+  .gcard li{margin:7px 0}
+  .gcard li b{color:var(--ink)}
+  .tip{margin-top:14px;background:#f8f7f4;border-left:3px solid var(--accent);
+    padding:9px 12px;font-size:13px;color:var(--ink2);border-radius:0 8px 8px 0}
+
+  table{width:100%;border-collapse:collapse;font-size:13.8px;background:#fff;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line2)}
+  th{background:#faf9f7;font-weight:650;font-size:13px;color:var(--ink2)}
+  tr:last-child td{border-bottom:0}
+  td code{font-size:12.5px}
+
+  .notice{display:flex;gap:14px;background:#fff9f4;border:1px solid #f3ddcd;border-radius:12px;
+    padding:16px 18px;font-size:13.6px;color:#7a4a30;margin-top:8px}
+  .notice strong{color:#a33b1c}
+  .notice svg{flex:none;width:20px;height:20px;color:#d9622f;margin-top:2px}
+
+  .dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .dl-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;
+    display:flex;flex-direction:column;gap:6px}
+  .dl-card .t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+  .dl-card .t svg{width:20px;height:20px;color:var(--accent)}
+  .dl-card .f{color:var(--muted);font-size:13px}
+  .dl-card .m{font-size:12.5px;color:#9aa0a8;margin-top:2px}
+  .dl-card .btn{margin-top:14px;width:100%}
+
+  .shot{margin:0}
+  .shot-frame{border:1px solid #ddd8cf;border-radius:14px;overflow:hidden;background:#fff;
+    box-shadow:0 18px 40px -28px rgba(20,23,27,.4)}
+  .shot-frame img{width:100%;display:block}
+  .shot figcaption{color:var(--muted);font-size:12.5px;margin-top:10px}
+  .wide-dl{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-top:16px}
+  .wide-dl .t{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px}
+  .wide-dl .t svg{width:19px;height:19px;color:var(--accent)}
+  .wide-dl .f{color:var(--muted);font-size:13px;margin-top:3px}
+  .wide-dl .m{font-size:12.5px;color:#9aa0a8}
+
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+  details[open]{border-color:#ddd8cf;box-shadow:var(--shadow)}
+  summary{cursor:pointer;list-style:none;padding:15px 0;font-weight:600;font-size:14.5px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--muted);font-size:19px;font-weight:400;transition:.2s}
+  details[open] summary::after{content:"−"}
+  details .body{padding:0 0 16px;color:var(--ink2);font-size:14px;border-top:1px solid var(--line2);
+    margin-top:-1px;padding-top:13px}
+  details .body p{margin:6px 0}
+
+  footer{background:#fff;border-top:1px solid var(--line2);padding:38px 0 46px;margin-top:20px}
+  .foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .foot a{color:var(--ink2);border-bottom:1px dashed #d8d3cb;padding-bottom:1px}
+  .foot a:hover{color:var(--accent);border-color:var(--accent)}
+  .foot small{display:block;margin-top:8px;line-height:1.7;max-width:52em}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    h1{font-size:36px}
+    .grid3,.steps,.grid2,.dl{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .hero{padding:44px 0 56px}
+    .band{padding:44px 0}
+  }
+  @media (max-width:520px){
+    .hero-actions .btn{width:100%}
+    h1{font-size:31px}
+    .wrap{padding:0 18px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/logo.png" alt="SchoolRun"><span>牢大肘击校园跑</span></a>
+    <div class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#start">三步上手</a>
+      <a href="#guide">详细教程</a>
+      <a href="#desktop">桌面版</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="#download">下载</a>
+      <a class="btn btn-primary btn-sm" href="downloads/SchoolRun_v1.2.0_arm64-v8a_release.apk" download>获取 APK</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>Android v1.2.0 · arm64-v8a</span>
+      <h1>牢大肘击校园跑
+        <small>SchoolRun · 位置模拟 / 路线绘制 / NFC 工具</small>
+      </h1>
+      <p class="lead">
+        在地图上点几下画出路线，选择速度或步频沿着轨迹走，可循环、可暂停、可随时改道。
+        附带 NFC NDEF 读写与路线共享，跑完一条路线还能存下来给同学直接用。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="downloads/SchoolRun_v1.2.0_arm64-v8a_release.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          下载 Android 版
+        </a>
+        <a class="btn btn-ghost" href="#desktop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Windows 桌面版
+        </a>
+      </div>
+      <div class="meta">
+        <span class="chip">Android 9 及以上</span>
+        <span class="chip">arm64-v8a</span>
+        <span class="chip">22.7 MB</span>
+        <span class="chip">包名 com.acooldog.toolbox</span>
+      </div>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <svg viewBox="0 0 268 470" preserveAspectRatio="xMidYMid slice">
+          <rect width="268" height="470" fill="#eef1ea"/>
+          <path d="M0 0h268v64c-38 12-66 2-96 16s-78 34-122 24-38-14-50-10Z" fill="#e2ebd9"/>
+          <rect x="16" y="146" width="84" height="58" rx="5" fill="#d9e7d1"/>
+          <rect x="158" y="112" width="96" height="66" rx="5" fill="#e6eadf"/>
+          <rect x="148" y="252" width="106" height="94" rx="6" fill="#dbead8"/>
+          <rect x="192" y="272" width="56" height="60" rx="28" fill="#e8482a" opacity=".16"/>
+          <rect x="198" y="278" width="44" height="48" rx="22" fill="#eef1ea"/>
+          <path d="M0 132h268" stroke="#e4e7dd" stroke-width="11"/>
+          <path d="M0 236h268" stroke="#e4e7dd" stroke-width="9"/>
+          <path d="M106 0v470" stroke="#e7eae1" stroke-width="10"/>
+          <path d="M0 352h268" stroke="#e7eae1" stroke-width="7"/>
+          <path d="M0 62h268" stroke="#e7eae1" stroke-width="6"/>
+          <text x="182" y="196" font-size="7.5" fill="#96a08f">文汇路</text>
+          <text x="24" y="176" font-size="7.5" fill="#96a08f">教学楼</text>
+          <text x="200" y="344" font-size="7" fill="#96a08f">田径场</text>
+          <g transform="translate(0,-26)">
+            <path d="M72 234 L92 196 L124 178 L158 184 L184 210 L192 246 L174 276 L142 288 L108 278 Z"
+                  fill="none" stroke="#ffffff" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M72 234 L92 196 L124 178 L158 184 L184 210 L192 246 L174 276 L142 288 L108 278 Z"
+                  fill="none" stroke="#e8482a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <g fill="#fff" stroke="#e8482a" stroke-width="2">
+              <circle cx="92" cy="196" r="4.6"/><circle cx="124" cy="178" r="4.6"/>
+              <circle cx="158" cy="184" r="4.6"/><circle cx="184" cy="210" r="4.6"/>
+              <circle cx="192" cy="246" r="4.6"/><circle cx="174" cy="276" r="4.6"/>
+              <circle cx="142" cy="288" r="4.6"/>
+            </g>
+            <circle cx="72" cy="234" r="6.5" fill="#1f9d55" stroke="#fff" stroke-width="2.6"/>
+            <circle cx="108" cy="278" r="5.4" fill="#e8482a" stroke="#fff" stroke-width="2.6"/>
+          </g>
+          <g transform="translate(180,56)">
+            <rect x="0" y="0" width="64" height="20" rx="6" fill="#fff" opacity=".94"/>
+            <text x="32" y="13.8" text-anchor="middle" font-size="8.6" fill="#39414c" font-family="sans-serif">Z17 · 81 m</text>
+          </g>
+        </svg>
+        <div class="search-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          搜索地点、楼栋或路口
+        </div>
+        <div class="sheet">
+          <div class="sheet-title"><span>田径场环线</span><span class="sheet-badge">已保存</span></div>
+          <div class="seg"><span class="on">速度</span><span>步频</span></div>
+          <div class="sheet-row"><span>速度 3.6 m/s</span><span>循环 3 次</span></div>
+          <div class="sheet-row" style="margin:6px 0 9px"><span>2.14 km</span><span>约 9 分 54 秒</span></div>
+          <div class="go">开始模拟</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="band" id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>它能做什么</h2>
+      <p>一个应用里塞了位置模拟、路线库和 NFC 调试三件事，日常够用。</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20l-5.5 2V6L9 4l6 2 5.5-2v16L15 22l-6-2z"/><path d="M9 4v16M15 6v16"/></svg></div>
+        <h3>地图点选画线</h3>
+        <p>搜索地点后在地图上逐点描出路径，随时拖动顶点微调，保存成可复用的路线。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>速度 / 步频双模式</h3>
+        <p>按 3.6 m/s 走，还是按 180 步/分走，按你的习惯来；上次的设置会自动记住。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-9 4 6 3-4 6 7"/><path d="M3 21h18"/></svg></div>
+        <h3>强度与路径自然变化</h3>
+        <p>在基础速度上做平滑随机扰动，路径带一点横向摆动，不是一条死板的匀速直线。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+        <h3>真实跑步联动</h3>
+        <p>计步器跟着你走：按设定的「每米步数」把实际步数换算成距离，走一步推进一格。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0v6"/><rect x="3" y="8" width="4" height="8" rx="2"/><rect x="17" y="8" width="4" height="8" rx="2"/></svg></div>
+        <h3>NFC NDEF 工具</h3>
+        <p>碰一下公开标签自动读出 URL 和包名，也能手填内容发送一次测试跳转。</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+        <h3>路线共享</h3>
+        <p>画好的路线可以上传，也能下载别人公开的路线；管理员后台可下架内容。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band alt" id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>三步就能跑起来</h2>
+      <p>第一次用只有一件事容易卡住：把应用设成系统的「模拟位置信息应用」。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>安装并开启模拟位置</h3>
+        <p>安装 APK 后进入「开发者选项」→「选择模拟位置信息应用」，选中本应用，再授予「始终允许」的定位权限。</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>画一条路线</h3>
+        <p>首页点「绘制路线」，搜索地点跳到起点，然后在地图上一路点下去，最后保存并起个名字。</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>选路线开始模拟</h3>
+        <p>回到首页点「路线模拟」，选中刚才的路线，设好速度或步频与循环次数，按下「开始模拟」。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band" id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>详细教程</h2>
+      <p>按使用顺序排的，遇到问题可以直接跳到对应小节。</p>
+    </div>
+
+    <div class="grid2">
+      <div class="gcard">
+        <h3>① 安装与权限</h3>
+        <p class="sub">装不上或提示「定位不可用」，基本都是这一步没做。</p>
+        <ol>
+          <li>手机为 <b>Android 9 及以上</b>，且为 64 位（arm64-v8a）。老机器或纯 32 位系统装不上。</li>
+          <li>下载 APK 后点击安装，系统会问「允许安装未知应用」，选允许。</li>
+          <li>打开 <b>设置 → 关于手机</b>，连点「版本号」7 次开启开发者模式。</li>
+          <li>进入 <b>设置 → 系统 → 开发者选项 → 选择模拟位置信息应用</b>，选中「牢大肘击校园跑」。</li>
+          <li>首次打开应用时，定位权限请选 <b>始终允许</b>，并允许后台运行。</li>
+        </ol>
+        <div class="tip">部分机型把「开发者选项」放在「其他设置」里；找不到就在设置顶部搜索「模拟位置」。</div>
+      </div>
+
+      <div class="gcard">
+        <h3>② 画一条路线</h3>
+        <p class="sub">路线就是一串坐标点，点与点之间会自动连成线。</p>
+        <ol>
+          <li>首页点 <b>绘制路线</b>，地图会定位到你当前的位置。</li>
+          <li>用顶部搜索框输入地点名，选中结果即可把地图移到那里。</li>
+          <li>在地图上依次点击，每点一下加一个转折点；点错了用「撤销」。</li>
+          <li>想重来就点「清除重画」，满意后点 <b>保存路线</b> 并填写名称。</li>
+          <li>保存过的路线在「路线库」里，可以重命名、删除或上传共享。</li>
+        </ol>
+        <div class="tip">路线首尾不闭合也没关系，模拟会按顺序走完最后一点；想绕圈就在终点附近多点一下回到起点。</div>
+      </div>
+
+      <div class="gcard">
+        <h3>③ 路线模拟</h3>
+        <p class="sub">核心页面。所有参数都会记住，下次打开还是上次的设定。</p>
+        <ol>
+          <li>首页点 <b>路线模拟</b>，用「选路线」挑一条已保存的路线。</li>
+          <li><b>模拟方式</b>：选「速度」按米/秒走，选「步频」按步/分走（默认 180）。</li>
+          <li><b>循环</b>：走完一遍再重复几次，输入 1 表示只走一遍。</li>
+          <li>打开 <b>运动强度变化模式</b> 后，速度会围绕基准值平滑波动，可调变化范围与频率。</li>
+          <li>打开 <b>路径自然变化</b>，轨迹会带一点横向偏移，参数越大摆动越明显。</li>
+          <li>点 <b>开始模拟</b> 开始移动；中途可以暂停、继续，也可以直接停止。</li>
+        </ol>
+        <div class="tip">默认 15 m/s 是给「快速验证路线」用的，正常步行请把速度改成 1.2 左右。</div>
+      </div>
+
+      <div class="gcard">
+        <h3>④ 摇杆与手动定位</h3>
+        <p class="sub">不用路线时，可以像游戏摇杆一样在地图上走。</p>
+        <ol>
+          <li>首页进入主界面后，通知栏里可以显示/隐藏悬浮摇杆。</li>
+          <li>摇杆支持步行、跑步、自行车三档速度，方向即移动方向。</li>
+          <li>点地图任意位置可以直接「传送」到那里。</li>
+          <li>「输入位置」可以手填经纬度，支持 BD09 与 GPS 两种坐标系。</li>
+          <li>历史记录会保存最近去过的位置，有效期默认 7 天，可在设置里改。</li>
+        </ol>
+        <div class="tip">设置里的「随机偏移」只在用历史位置时生效，用来避免每次都落在同一个精确坐标上。</div>
+      </div>
+
+      <div class="gcard">
+        <h3>⑤ NFC 工具</h3>
+        <p class="sub">读标签、构造一次跳转，用于调试门禁或打卡类标签。</p>
+        <ol>
+          <li>首页进入 <b>NFC 工具</b>，确认系统 NFC 已开启。</li>
+          <li>把手机背面靠近公开的 NDEF 标签，会自动填入链接与应用包名。</li>
+          <li>也可以手动填写「跳转 URL」和「应用包名」（包名必填）。</li>
+          <li>点 <b>模拟 NFC</b> 发送一次 NDEF 跳转 Intent；目标应用没接收时会退回普通链接打开。</li>
+        </ol>
+        <div class="tip">没有 NFC 硬件的设备仍可手动填写并模拟，只是读不了实体标签。</div>
+      </div>
+
+      <div class="gcard">
+        <h3>⑥ 设置项对照</h3>
+        <p class="sub">这些值在「设置」里改，改完立即生效。</p>
+        <table>
+          <tr><th>项目</th><th>默认值</th><th>说明</th></tr>
+          <tr><td>步行速度</td><td><code>1.2</code> m/s</td><td>摇杆步行档</td></tr>
+          <tr><td>跑步速度</td><td><code>3.6</code> m/s</td><td>摇杆跑步档</td></tr>
+          <tr><td>驾驶速度</td><td><code>10.0</code> m/s</td><td>摇杆自行车档</td></tr>
+          <tr><td>随机偏移</td><td><code>10</code> 米</td><td>仅历史位置生效</td></tr>
+          <tr><td>历史有效期</td><td><code>7</code> 天</td><td>超期自动清理</td></tr>
+          <tr><td>日志</td><td>开启</td><td>出问题时可关掉</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band alt" id="desktop">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Windows 桌面版：路线工作台</h2>
+      <p>电脑没法替手机改写 GPS，所以桌面版不是模拟器，而是把「画路线」这件事搬到大屏幕上做。</p>
+    </div>
+
+    <figure class="shot">
+      <div class="shot-frame"><img src="assets/desktop.jpg" alt="SchoolRun Desktop 运行界面：左侧参数面板，右侧高德地图上的环状路线"></div>
+      <figcaption>实机截图 · 高德瓦片底图，顶点可直接拖动，左侧实时算里程与配速</figcaption>
+    </figure>
+
+    <div class="grid2" style="margin-top:26px;align-items:start">
+      <div class="gcard">
+        <h3>为什么不做成「电脑版模拟器」</h3>
+        <p class="sub">这条边界得先说清楚。</p>
+        <p style="color:var(--ink2);font-size:14px;margin:0 0 12px">
+          Android 的模拟定位必须由手机上的应用自己申请「模拟位置信息应用」权限后写入，
+          电脑既拿不到这个权限，也无法跨设备改写手机的 GPS 输出。市面上号称能「电脑改手机定位」的，
+          要么依赖 root 与 Xposed，要么只是把手机投屏后再点一遍。
+        </p>
+        <p style="color:var(--ink2);font-size:14px;margin:0">
+          所以桌面版做的是真正省事的那一半：<b>在大屏上把路线画准、把里程算清楚，导回手机直接用。</b>
+        </p>
+      </div>
+      <div class="gcard">
+        <h3>它有哪些能力</h3>
+        <p class="sub">下载后双击即用，路线存在本地，不依赖手机。</p>
+        <ul>
+          <li><b>地点搜索与定位</b>：输入地名直接定位，或按网络 IP 粗定位到所在城市</li>
+          <li><b>大屏描点</b>：点击加点、拖顶点改线、右键删除、滚轮缩放、拖动平移</li>
+          <li><b>实时里程</b>：按你填的速度算单圈用时、循环总时长与配速</li>
+          <li><b>导出 JSON</b>：格式与手机端路线文件一致，放进手机即可在「选路线」里导入</li>
+          <li><b>GPX 互通</b>：也能导出 GPX 给其它运动软件，或把 GPX 导进来继续编辑</li>
+          <li><b>本地路线库</b>：所有路线存在本地 <code>routes</code> 目录，可直接备份</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wide-dl">
+      <div>
+        <div class="t">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          SchoolRun Desktop · Windows 64 位
+        </div>
+        <div class="f">单文件绿色版，双击即用，无需安装运行库。</div>
+        <div class="m">v1.0.0 · <span data-exe-size>12.6 MB</span> · 首次启动约需 2 秒解包</div>
+      </div>
+      <a class="btn btn-primary" href="downloads/SchoolRunDesktop_v1.0.0_win64.exe" download>下载 exe</a>
+    </div>
+  </div>
+</div>
+
+<div class="band" id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>下载</h2>
+      <p>文件就在本页同目录下，点击即可下载；APK 较大，建议先在电脑上下再传到手机。</p>
+    </div>
+    <div class="dl">
+      <div class="dl-card">
+        <div class="t">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="11" y1="19" x2="13" y2="19"/></svg>
+          Android 版
+        </div>
+        <div class="f">手机装这个，包含模拟定位、路线绘制与 NFC 工具。</div>
+        <div class="m">v1.2.0 · 22.7 MB · arm64-v8a · 需 Android 9+</div>
+        <a class="btn btn-primary" href="downloads/SchoolRun_v1.2.0_arm64-v8a_release.apk" download>下载 APK</a>
+      </div>
+      <div class="dl-card">
+        <div class="t">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Windows 桌面版
+        </div>
+        <div class="f">在电脑上画路线、算里程，导出 JSON 传给手机导入。</div>
+        <div class="m">v1.0.0 · <span data-exe-size>12.6 MB</span> · Windows 10/11 64 位</div>
+        <a class="btn btn-primary" href="downloads/SchoolRunDesktop_v1.0.0_win64.exe" download>下载 exe</a>
+      </div>
+    </div>
+
+    <div class="notice" style="margin-top:18px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <div>
+        <strong>风险提示（请先读完再决定用不用）</strong><br>
+        校园跑、打卡类应用与学校规定通常都禁止模拟定位，平台侧也有行为检测，被判定违规的后果由使用者自己承担。
+        本页只做工具说明，不鼓励也不代办任何违规用途；软件按 GPL-3.0 以「现状」提供，作者不对使用后果负责。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>常见问题</h2>
+      <p>按被问到的频率排的。</p>
+    </div>
+
+    <details open>
+      <summary>提示「定位不可用，请检查 GPS 是否开启」怎么办？</summary>
+      <div class="body">
+        <p>先确认手机定位总开关是开的；再确认本应用拿到的是「始终允许」而不是「仅使用时允许」。</p>
+        <p>如果权限都给了还提示，八成是没在开发者选项里把它设成模拟位置应用 —— 这是模拟定位生效的硬前提。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>模拟了但地图上的位置不动？</summary>
+      <div class="body">
+        <p>依次检查：① 是否已在开发者选项选中本应用；② 是否授予了后台定位；③ 是否被系统的电池优化杀掉了后台。</p>
+        <p>建议在「设置 → 电池 → 应用启动管理」里把本应用设为「允许后台活动」。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>为什么安装包提示「与设备不兼容」？</summary>
+      <div class="body">
+        <p>这个包只编译了 <code>arm64-v8a</code> 一种架构。较早的 32 位设备、部分低端机与模拟器需要对应的架构包才能装。</p>
+        <p>另外最低系统要求是 Android 9（API 28）。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>桌面版能直接改手机定位吗？</summary>
+      <div class="body">
+        <p>不能。模拟定位的权限只能由手机端应用自己申请和写入，电脑无法跨设备改写手机的 GPS 输出。</p>
+        <p>桌面版负责「画路线 + 算里程 + 导出」，把导出的 JSON 传到手机，在「路线模拟 → 选路线」里导入即可。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>手机端怎么导入桌面版导出的路线？</summary>
+      <div class="body">
+        <p>用数据线、微信文件传输或网盘把 <code>.json</code> 传到手机，然后在应用里「路线模拟 → 选路线 → 导入」，选中该文件。</p>
+        <p>导出的 JSON 里同时写了 BD-09 与 WGS-84 两套坐标，手机端拿到后不需要再做转换。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>桌面版打不开或者地图是空白？</summary>
+      <div class="body">
+        <p>地图瓦片走的是高德在线服务，需要联网；第一次打开某个区域时会现下瓦片，稍等一两秒。</p>
+        <p>瓦片缓存放在 exe 同目录的 <code>SchoolRunDesktop_data\tiles</code> 下，删掉它不会影响路线数据。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>软件收费吗？会收集我的数据吗？</summary>
+      <div class="body">
+        <p>免费开源，遵循 GPL-3.0。应用本身不收集个人数据；路线共享功能只在你主动上传时把路线内容发到后端。</p>
+        <p>桌面版的「定位到当前位置」使用的是网络 IP 定位服务，只能到城市级，不会读取精确位置。</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--ink)">牢大肘击校园跑 · SchoolRun</strong>
+      <small>
+        基于上游 <a href="https://github.com/ZCShou/GoGoGo" target="_blank" rel="noopener">ZCShou/GoGoGo</a> 演化并独立维护，
+        遵循 GPL-3.0-only 协议。源码与更新日志见
+        <a href="https://github.com/Acooldog/fuckschoolrun" target="_blank" rel="noopener">Acooldog/fuckschoolrun</a>。
+      </small>
+    </div>
+    <div style="text-align:right">
+      <a href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
